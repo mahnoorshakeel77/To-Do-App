@@ -14,6 +14,24 @@ app.use(express.static("public"));
 
 // Allow Express to read data submitted through HTML forms.
 app.use(express.urlencoded({ extended: true }));
+// Connect to MongoDB before handling requests.
+let dbConnection = null;
+
+app.use(async (req, res, next) => {
+    try {
+        if (!dbConnection) {
+            dbConnection = mongoose.connect(process.env.MONGO_URI);
+        }
+
+        await dbConnection;
+        next();
+
+    } catch (err) {
+        console.error("Database connection error:", err);
+        dbConnection = null;
+        res.status(500).send("Database connection failed");
+    }
+});
 
 
 // Define the structure of a Todo document.
@@ -205,17 +223,13 @@ app.delete("/todo/:id", async (req, res) => {
 
 
 // CONNECT TO MONGODB.
-// Connect to MongoDB before starting the application
-await mongoose.connect(process.env.MONGO_URI);
 
-console.log("connected to database");
-
-// Start the local server only when running on your computer
+// Start the server locally only.
 if (!process.env.VERCEL) {
     app.listen(4000, () => {
         console.log("Server is running at http://localhost:4000");
     });
 }
 
-// Export the Express app so Vercel can use it
+// Export the Express application for Vercel.
 export default app;
