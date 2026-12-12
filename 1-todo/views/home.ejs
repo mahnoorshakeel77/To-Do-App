@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Application</title>
+    <link rel="stylesheet" href="/global.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h1>Todo App by Mahnoor Shakeel</h1>
+    </nav>
+
+
+    <!-- INSERT TODO FORM -->
+
+    <h2>Insert a New Todo</h2>
+
+    <!-- Sends the form data to the POST /todo route. -->
+    <form action="/todo" method="POST">
+
+        <!-- Input for the todo title. -->
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter todo title"
+            required
+        >
+
+        <!-- Input for the todo description. -->
+        <textarea
+            name="description"
+            placeholder="Enter todo description"
+        ></textarea>
+
+        <!-- Submit the new todo. -->
+        <button type="submit">Add Todo</button>
+
+    </form>
+
+
+    <!-- SEARCH TODOS FORM -->
+
+    <h2>Search Todos</h2>
+
+    <!-- Sends the search text to the GET / route. -->
+    <form action="/" method="GET">
+
+        <!-- Express reads this value through req.query.search. -->
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by title or description"
+            value="<%= search %>"
+        >
+
+        <!-- Submit the search. -->
+        <button type="submit">Search</button>
+
+        <!-- Clear the search and display all todos. -->
+        <a href="/">Clear Search</a>
+
+    </form>
+
+
+    <!-- DISPLAY TODOS -->
+
+    <h2>Your Todos</h2>
+
+    <div class="todo-container">
+
+        <!-- Loop through every todo received from index.js. -->
+        <% todos.forEach(t => { %>
+
+            <!-- Create a separate card for each todo. -->
+            <div class="todo">
+
+                <!-- Display the todo title. -->
+                <h3><%= t.title %></h3>
+
+                <!-- Display the todo description. -->
+                <p><%= t.description %></p>
+
+                <!-- Display the todo creation date. -->
+                <p><%= new Date(t.date).toLocaleString() %></p>
+
+                <!-- Pass the complete todo object to the update function. -->
+                <button onclick='update(<%- JSON.stringify(t) %>)'>
+                    Edit
+                </button>
+
+                <!-- Pass the todo ID to the remove function. -->
+                <button onclick="remove('<%= t._id %>')">
+                    Remove
+                </button>
+
+            </div>
+
+        <% }) %>
+
+        <!-- Display a message if there are no matching todos. -->
+        <% if (todos.length === 0) { %>
+            <p>No matching todos found.</p>
+        <% } %>
+
+    </div>
+
+
+    <!-- CONTAINER FOR THE EDIT FORM -->
+
+    <div class="update-todo">
+
+    </div>
+
+
+    <!-- EDIT AND DELETE FUNCTIONS -->
+
+    <script>
+
+        // Select the container where the edit form will appear.
+        const updateTodoContainer = document.querySelector(".update-todo");
+
+
+        // Function that runs when the user clicks the Edit button.
+        function update(todo) {
+
+            // Extract the todo's properties using object destructuring.
+            const { _id, title, description, date } = todo;
+
+            // Display the selected todo's information in the console.
+            console.log(_id, title, description, date);
+
+            // Create an HTML form containing the selected todo's information.
+            const formHtml = `
+
+                <!-- Send updated information to POST /todo/:id. -->
+                <form action="/todo/${_id}" method="post">
+
+                    <!-- Input containing the current todo title. -->
+                    <input
+                        type="text"
+                        name="title"
+                        value="${title}"
+                        placeholder="title"
+                        required
+                    >
+
+                    <!-- Textarea containing the current todo description. -->
+                    <textarea
+                        name="description"
+                        placeholder="description"
+                        rows="5"
+                        cols="40"
+                    >${description || ""}</textarea>
+
+                    <!-- Display the original creation date. -->
+                    <p>${date}</p>
+
+                    <!-- Submit the updated todo. -->
+                    <input type="submit" value="Update">
+
+                </form>
+
+                <!-- Button to close the edit form. -->
+                <button onclick="closeUpdateBox()">Close</button>
+
+            `;
+
+            // Insert the generated form into the update container.
+            updateTodoContainer.innerHTML = formHtml;
+
+            // Make the update container visible.
+            updateTodoContainer.style.display = "flex";
+
+        }
+
+
+        // Function that runs when the user clicks Close.
+        function closeUpdateBox() {
+
+            // Hide the update container.
+            updateTodoContainer.style.display = "none";
+
+        }
+
+
+        // Function that runs when the user clicks Remove.
+        async function remove(id) {
+
+            // Send a DELETE request to the server with the selected todo ID.
+            const res = await fetch(`/todo/${id}`, {
+
+                // Specify that this is a DELETE request.
+                method: "DELETE"
+
+            });
+
+            // Check whether the deletion was successful.
+            if (res.ok) {
+
+                // Reload the page to display the updated todo list.
+                window.location.reload();
+
+            } else {
+
+                // Inform the user if deletion failed.
+                alert("Error deleting todo");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

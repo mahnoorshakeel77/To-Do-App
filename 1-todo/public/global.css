@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding-inline: 20px;
+  padding-bottom: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(162, 217, 247, 0.97);
+}
+
+nav {
+  background-color: rgba(242, 99, 218, 0.974);
+  color:lavenderblush;
+  h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  margin-block: 10px;
+  padding-block: 10px;
+  border-radius: 10px;
+  top: 10px;
+}
+
+.todo-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  .todo {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(247, 179, 226, 0.975);
+    border: 3px solid rgb(191, 17, 142);
+    border-radius: 10px;
+    padding: 10px;
+    gap: 20px;
+  }
+}
+
+.update-todo {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(247, 174, 242, 0.942);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  form {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+h2 {
+  margin-block: 15px;
+  color: #d9199f;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 15px;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid #570847;
+  border-radius: 6px;
+  align-self: flex-start;
+  background-color: rgba(246, 194, 226, 0.927);
+}
+
+button {
+  background-color: #ed48a0;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: #e24aec;
+}
