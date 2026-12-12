@@ -2,12 +2,18 @@
 import express from "express"; // Imports Express to create our web server.
 import "dotenv/config"; // Loads environment variables from the .env file.
 import mongoose from "mongoose"; // Imports Mongoose to communicate with MongoDB.
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Instantiate Express.
 const app = express();
 
 // Configure EJS as our view engine.
 app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
 // Serve static files such as CSS from the public directory.
 app.use(express.static("public"));
